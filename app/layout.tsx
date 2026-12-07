@@ -13,9 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ResumeForge | Free ATS-friendly resume builder",
+  title: "ResumeForge | Professional Resume Builder",
   description:
-    "Create a polished resume for free with live ATS-friendly feedback and a print-ready PDF export.",
+    "Build a polished resume with guided writing, a transparent ATS compatibility estimate, and optional private cloud sync.",
+  keywords: [
+    "resume builder",
+    "ATS",
+    "career",
+    "job application",
+    "resume maker",
+  ],
 };
 
 export default function RootLayout({
@@ -24,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
