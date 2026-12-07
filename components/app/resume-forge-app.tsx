@@ -18,6 +18,9 @@ import {
   Sparkles,
   ShieldCheck,
   Plus,
+  Layers3,
+  WandSparkles,
+  LockKeyhole,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast, Toaster } from "sonner";
@@ -25,153 +28,189 @@ import { toast, Toaster } from "sonner";
 // ─── Welcome / Landing Page ───
 function WelcomePage({ onStart }: { onStart: () => void }) {
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#f1f3e9] px-[clamp(22px,6vw,88px)] text-[#173a30]">
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#f7f8f2] px-[clamp(22px,6vw,88px)] text-[#173a30]">
       {/* Grid overlay */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(23,58,48,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(23,58,48,.035) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+            "linear-gradient(rgba(23,58,48,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(23,58,48,.025) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
       />
+      <div className="pointer-events-none absolute -right-32 top-28 h-[520px] w-[520px] rounded-full bg-[#dceeb4]/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-44 bottom-12 h-[400px] w-[400px] rounded-full bg-[#f4d8c8]/40 blur-3xl" />
 
       {/* Nav */}
-      <header className="relative z-10 flex h-[76px] items-center justify-between border-b border-[#173a30]/15">
-        <a className="flex items-center gap-2.5 text-lg font-bold text-[#183c31]" href="#">
-          <span className="flex h-[30px] w-[30px] items-center justify-center rounded-md bg-[#183c31] text-[#d7ed77]">
-            <FileText className="h-4 w-4" />
+      <header className="relative z-10 mx-auto flex h-[78px] w-full max-w-[1440px] items-center justify-between border-b border-[#173a30]/10">
+        <a className="flex items-center gap-3 text-lg font-bold tracking-tight text-[#183c31]" href="#">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#183c31] text-[#d7ed77] shadow-lg shadow-[#183c31]/15">
+            <FileText className="h-[18px] w-[18px]" />
           </span>
           resume<span className="font-normal text-[#64806c]">forge</span>
         </a>
-        <div className="flex items-center gap-6">
-          <span className="flex items-center gap-2 text-[11px] text-[#5e7468]">
-            <span className="h-[7px] w-[7px] rounded-full bg-[#73a47c]" />
-            Free to use
+        <div className="flex items-center gap-5">
+          <span className="hidden items-center gap-2 rounded-full border border-[#dce5d8] bg-white/70 px-3 py-1.5 text-[10px] font-medium text-[#5e7468] sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#73a47c] shadow-[0_0_0_3px_rgba(115,164,124,.14)]" />
+            Free to use · No account needed
           </span>
           <button
-            className="flex items-center gap-2 text-[11px] font-semibold text-[#23483a] transition hover:text-[#bd5f35]"
+            className="group flex items-center gap-2 rounded-xl bg-[#183d31] px-4 py-2.5 text-[11px] font-semibold text-white shadow-md shadow-[#183d31]/15 transition hover:-translate-y-0.5 hover:bg-[#285643]"
             onClick={onStart}
           >
-            Open builder <ArrowRight className="h-4 w-4" />
+            Open builder <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 mx-auto flex max-w-[1330px] flex-1 items-center gap-[clamp(42px,7vw,105px)] py-12 max-lg:flex-col">
+      <section className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center gap-[clamp(42px,7vw,105px)] py-14 max-lg:flex-col max-lg:items-stretch max-lg:py-12">
         <motion.div
-          className="max-w-[560px]"
+          className="max-w-[590px] flex-1"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-[#638071]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#d8e4d4] bg-white/75 px-3 py-1.5 text-[9px] font-bold tracking-[.14em] text-[#638071] shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-[#d2794e]" />
-            YOUR NEXT OPPORTUNITY STARTS HERE
+            YOUR NEXT CHAPTER STARTS HERE
           </div>
-          <h1 className="mt-5 font-serif text-[clamp(38px,5vw,58px)] font-medium leading-[1.03] text-[#183d31]">
-            Make your experience{" "}
-            <em className="text-[#c96e45]">impossible to miss.</em>
+          <h1 className="mt-6 font-serif text-[clamp(44px,6vw,76px)] font-medium leading-[.99] tracking-[-.045em] text-[#183d31]">
+            Make your next move{" "}
+            <em className="text-[#c96e45]">feel like you.</em>
           </h1>
-          <p className="mt-4 max-w-[460px] text-sm leading-relaxed text-[#5e7468]">
-            Starting from scratch or making your next move? Build a modern
-            resume with guided writing prompts, a transparent ATS estimate, and a
-            polished PDF — all for free.
+          <p className="mt-5 max-w-[490px] text-[15px] leading-7 text-[#5e7468]">
+            Turn your experience into a thoughtful, polished resume. Get a live
+            preview, practical career direction, and a PDF that is ready to go.
           </p>
-          <div className="mt-7 flex items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <button
-              className="flex items-center gap-3 rounded bg-[#183d31] px-5 py-3 text-xs font-semibold text-[#f9faef] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#285643]"
+              className="group flex items-center gap-3 rounded-xl bg-[#183d31] px-6 py-3.5 text-xs font-semibold text-[#f9faef] shadow-xl shadow-[#183d31]/20 transition hover:-translate-y-0.5 hover:bg-[#285643]"
               onClick={onStart}
             >
-              Let&apos;s build <ArrowRight className="h-4 w-4" />
+              Build my resume <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
-            <span className="text-[10px] text-[#7d8c7e]">No account needed for local drafts</span>
+            <span className="flex items-center gap-2 text-[10px] text-[#7d8c7e]">
+              <LockKeyhole className="h-3.5 w-3.5" /> Your draft stays on your device
+            </span>
           </div>
-          <div className="mt-7 flex items-center gap-2 border-t border-[#173a30]/15 pt-4 text-[10px] text-[#728276]">
-            <ShieldCheck className="h-4 w-4 text-[#60906b]" />
-            Drafts stay local unless you opt into cloud sync or Gemini review.
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#173a30]/10 pt-5">
+            {[
+              { value: "06", label: "Resume styles" },
+              { value: "100%", label: "Your control" },
+              { value: "PDF", label: "Ready to export" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-baseline gap-2">
+                <strong className="font-serif text-xl font-medium text-[#244b3a]">{item.value}</strong>
+                <span className="text-[9px] text-[#7d8c7e]">{item.label}</span>
+              </div>
+            ))}
           </div>
         </motion.div>
 
         {/* Visual preview card */}
         <motion.div
-          className="max-w-[520px] rotate-1 rounded-lg bg-[#193c32] p-4 shadow-2xl max-lg:max-w-full max-lg:rotate-0"
+          className="relative w-full max-w-[620px] flex-1"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          <div className="flex items-center justify-between text-[8px] font-bold tracking-wider text-[#a4b7a5]">
-            <span className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d3eb70]" />
-              RESUMEFORGE WORKSPACE
-            </span>
-            <span>LIVE PREVIEW</span>
-          </div>
-          <div className="mt-3 flex items-center justify-center rounded bg-[#dce5d2] p-6">
-            <div className="w-full max-w-[300px] -rotate-2 bg-white p-6 text-[#2a3d34] shadow-lg">
-              <div className="text-[6px] font-bold tracking-wider text-[#89978a]">
-                YOUR NEXT CHAPTER
-              </div>
-              <h2 className="mt-2 font-serif text-2xl font-medium text-[#203c31]">
-                Your Name
-              </h2>
-              <p className="mt-0.5 text-[9px] font-semibold text-[#bd6847]">
-                Your professional title
-              </p>
-              <div className="mt-2 flex gap-3 text-[6px] text-[#879187]">
-                <span>your@email.com</span>
-                <span>City, Country</span>
-              </div>
-              <div className="my-3 h-px bg-[#cbd9bd]" />
-              <div className="text-[6px] font-bold text-[#315f48]">PROFILE</div>
-              <div className="mt-1.5 space-y-1">
-                <div className="h-[3px] w-full rounded-full bg-[#dce1d9]" />
-                <div className="h-[3px] w-full rounded-full bg-[#dce1d9]" />
-                <div className="h-[3px] w-[68%] rounded-full bg-[#dce1d9]" />
-              </div>
-              <div className="mt-3 text-[6px] font-bold text-[#315f48]">
-                EXPERIENCE
-              </div>
-              <div className="mt-1.5">
-                <div className="text-[7px] font-bold text-[#36493e]">
-                  Recent role
+          <div className="rounded-[30px] border border-white/10 bg-[#183d31] p-4 shadow-[0_35px_90px_-35px_rgba(24,61,49,.55)] sm:p-5">
+            <div className="flex items-center justify-between px-1 text-[9px] font-bold tracking-[.12em] text-[#a4b7a5]">
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#d3eb70] shadow-[0_0_0_4px_rgba(211,235,112,.12)]" />
+                YOUR RESUME WORKSPACE
+              </span>
+              <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[#d5ebc3]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#a7d784]" /> LIVE PREVIEW
+              </span>
+            </div>
+            <div className="relative mt-4 overflow-hidden rounded-[22px] bg-[#dce8d6] p-5 sm:p-8">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#f4cdb9]/60 blur-2xl" />
+              <div className="relative mx-auto flex min-h-[310px] max-w-[440px] items-center justify-center">
+                <div className="w-[74%] rotate-[-3deg] rounded-sm bg-white p-6 text-[#2a3d34] shadow-[0_24px_50px_-20px_rgba(23,58,48,.5)] sm:p-8">
+                  <div className="flex items-start justify-between border-b-2 border-[#81a487] pb-4">
+                    <div className="min-w-0">
+                      <div className="text-[7px] font-bold tracking-[.15em] text-[#89978a]">YOUR NEXT CHAPTER</div>
+                      <h2 className="mt-2 font-serif text-2xl font-medium text-[#203c31] sm:text-3xl">Your Name</h2>
+                      <p className="mt-1 text-[9px] font-semibold text-[#bd6847]">Your professional title</p>
+                    </div>
+                    <span className="h-11 w-11 shrink-0 rounded-full bg-gradient-to-br from-[#d6e5cb] to-[#f0cbb8] ring-4 ring-[#f7f8f2]" />
+                  </div>
+                  <div className="mt-3 flex gap-3 text-[7px] text-[#879187]">
+                    <span>your@email.com</span>
+                    <span>City, Country</span>
+                  </div>
+                  <div className="mt-5 grid grid-cols-[1fr_2fr] gap-4">
+                    <div>
+                      <div className="text-[7px] font-bold tracking-wider text-[#315f48]">SKILLS</div>
+                      <div className="mt-2 space-y-1.5">
+                        <div className="h-1 w-full rounded-full bg-[#c7d8c5]" />
+                        <div className="h-1 w-4/5 rounded-full bg-[#c7d8c5]" />
+                        <div className="h-1 w-3/5 rounded-full bg-[#c7d8c5]" />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[7px] font-bold tracking-wider text-[#315f48]">EXPERIENCE</div>
+                      <div className="mt-2 text-[8px] font-bold text-[#36493e]">Recent role</div>
+                      <div className="mt-1 space-y-1.5">
+                        <div className="h-1 w-full rounded-full bg-[#dce1d9]" />
+                        <div className="h-1 w-full rounded-full bg-[#dce1d9]" />
+                        <div className="h-1 w-3/4 rounded-full bg-[#dce1d9]" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="text-[6px] text-[#8a948b]">
-                  Company · 2022 – Present
+                <div className="absolute bottom-1 right-0 rounded-2xl border border-white/80 bg-white/90 p-3 shadow-xl backdrop-blur sm:-right-1 sm:bottom-4">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#e8f1dc] text-[#416849]">
+                      <WandSparkles className="h-4 w-4" />
+                    </span>
+                    <span>
+                      <strong className="block text-[9px] text-[#244b3a]">Career insights</strong>
+                      <small className="text-[8px] text-[#819080]">Made for your next step</small>
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-1.5 space-y-1">
-                <div className="h-[3px] w-full rounded-full bg-[#dce1d9]" />
-                <div className="h-[3px] w-[68%] rounded-full bg-[#dce1d9]" />
+                <div className="absolute left-0 top-8 rounded-xl border border-white/80 bg-white/90 px-3 py-2 shadow-lg backdrop-blur sm:-left-1">
+                  <span className="flex items-center gap-1.5 text-[8px] font-semibold text-[#577457]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#7fa27a]" /> Thoughtfully yours
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="mt-3 flex items-center justify-between text-[7px] font-bold tracking-wider text-[#9eb09e]">
-            <span>PROFESSIONAL TEMPLATE</span>
-            <span>BUILT AROUND YOU</span>
+            <div className="mt-4 flex items-center justify-between px-1 text-[8px] font-bold tracking-[.12em] text-[#9eb09e]">
+              <span>DESIGNED AROUND YOU</span>
+              <span>EXPORT WHEN YOU&apos;RE READY</span>
+            </div>
           </div>
         </motion.div>
       </section>
 
       {/* Benefits */}
-      <section className="relative z-10 mx-auto grid w-full max-w-[1330px] grid-cols-3 gap-7 border-t border-[#173a30]/17 py-6 max-sm:grid-cols-1">
+      <section className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-3 gap-4 border-t border-[#173a30]/10 py-7 max-sm:grid-cols-1">
         {[
-          { n: "01", t: "Built for your next step", d: "A clear flow for every career stage." },
-          { n: "02", t: "See it take shape", d: "A live preview that updates as you type." },
-          { n: "03", t: "Leave ready to apply", d: "ATS feedback and a print-ready PDF." },
+          { n: "01", t: "A little help, right on time", d: "Guided sections make the blank page feel manageable.", icon: WandSparkles, color: "bg-[#edf3e6] text-[#557a53]" },
+          { n: "02", t: "See your story come together", d: "Switch between six styles with a live resume preview.", icon: Layers3, color: "bg-[#f8ece5] text-[#bd6847]" },
+          { n: "03", t: "Your work stays yours", d: "Draft locally, then choose when and what to share.", icon: ShieldCheck, color: "bg-[#e9f0ee] text-[#386959]" },
         ].map((b) => (
-          <div key={b.n}>
-            <span className="text-[9px] font-bold text-[#c66e48]">{b.n}</span>
-            <strong className="ml-3 text-[11px] text-[#294b3a]">{b.t}</strong>
-            <p className="mt-1.5 text-[10px] text-[#738174]">{b.d}</p>
+          <div key={b.n} className="rounded-2xl border border-[#e1e8dc] bg-white/70 p-4 shadow-sm shadow-[#173a30]/[.03]">
+            <div className="flex items-start gap-3">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${b.color}`}>
+                <b.icon className="h-4 w-4" />
+              </span>
+              <div>
+                <strong className="text-[11px] text-[#294b3a]">{b.t}</strong>
+                <p className="mt-1.5 text-[10px] leading-relaxed text-[#738174]">{b.d}</p>
+              </div>
+            </div>
           </div>
         ))}
       </section>
 
-      <footer className="relative z-10 flex items-center justify-between border-t border-[#173a30]/10 py-3 text-[9px] text-[#859186]">
+      <footer className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between border-t border-[#173a30]/10 py-4 text-[9px] text-[#859186]">
         <span className="font-semibold text-[#496352]">ResumeForge</span>
-        <span>Make the next move yours.</span>
+        <span>Thoughtful resumes for what comes next.</span>
       </footer>
     </main>
   );
@@ -190,93 +229,92 @@ function BuilderPage() {
     "Untitled Resume";
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-screen bg-[#f5f7f3] dark:bg-zinc-950">
       <Sidebar />
 
       <div className="lg:ml-[260px]">
         <Topbar />
 
-        <div className="mx-auto max-w-[1480px] px-6 py-8 lg:px-10">
+        <div className="mx-auto max-w-[1580px] px-4 py-7 sm:px-6 lg:px-10 lg:py-9">
           {/* Page heading */}
           <motion.div
-            className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+            className="mb-7 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
           >
             <div>
-              <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-wider text-zinc-400">
-                <span className="h-px w-5 bg-emerald-500" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#dce6d8] bg-white/70 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.13em] text-[#6d8872]">
+                <Sparkles className="h-3 w-3 text-[#c96e45]" />
                 YOUR CAREER, WELL PRESENTED
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-medium text-zinc-900 dark:text-white">
+              <h1 className="mt-3 font-serif text-[clamp(28px,3vw,40px)] font-medium leading-tight tracking-[-.035em] text-[#193e32] dark:text-white">
                 Good work deserves a{" "}
-                <em className="text-blue-500">great resume.</em>
+                <em className="text-[#c96e45]">great resume.</em>
               </h1>
-              <p className="mt-1 text-xs text-zinc-500">
-                Build a polished, ATS-ready resume that sounds like you.
+              <p className="mt-2 text-[13px] text-[#718074]">
+                Shape your story, explore your next step, and make it yours.
               </p>
             </div>
             <PdfExportButton />
           </motion.div>
 
           {/* Summary strip */}
-          <div className="mb-6 flex flex-col items-start gap-4 rounded-xl border border-zinc-200 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="flex flex-1 items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-500">
+          <div className="mb-7 grid gap-3 sm:grid-cols-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#e3e9df] bg-white/85 px-4 py-3 shadow-sm shadow-[#173a30]/[.03]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf3e6] text-[#557a53]">
                 <FileText className="h-4 w-4" />
               </span>
-              <span>
-                <small className="text-[10px] text-zinc-400">Current document</small>
-                <strong className="block text-xs text-zinc-800 dark:text-white">
+              <span className="min-w-0">
+                <small className="text-[9px] font-semibold uppercase tracking-wider text-[#8c998b]">Current document</small>
+                <strong className="block truncate text-xs text-[#294b3a] dark:text-white">
                   {documentTitle}
                 </strong>
               </span>
             </div>
-            <span className="hidden h-9 w-px bg-zinc-100 sm:block dark:bg-zinc-800" />
-            <div className="flex flex-1 items-center gap-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#e3e9df] bg-white/85 px-4 py-3 shadow-sm shadow-[#173a30]/[.03]">
               <span
-                className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-emerald-600"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-[#416b4a]"
                 style={{
-                  background: `conic-gradient(#10b981 ${atsReport.score}%, #e8f4ee ${atsReport.score}%)`,
+                  background: `conic-gradient(#82a979 ${atsReport.score}%, #e8eee5 ${atsReport.score}%)`,
                 }}
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white dark:bg-zinc-950">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-zinc-950">
                   {atsReport.score}
                 </span>
               </span>
               <span>
-                <small className="text-[10px] text-zinc-400">ATS estimate</small>
-                <strong className="block text-xs text-zinc-800 dark:text-white">
+                <small className="text-[9px] font-semibold uppercase tracking-wider text-[#8c998b]">ATS estimate</small>
+                <strong className="block text-xs text-[#294b3a] dark:text-white">
                   {atsReport.score >= 80 ? "Looking strong" : "Room to improve"}
                 </strong>
               </span>
             </div>
-            <span className="hidden h-9 w-px bg-zinc-100 sm:block dark:bg-zinc-800" />
-            <div className="flex flex-1 items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#e3e9df] bg-white/85 px-4 py-3 shadow-sm shadow-[#173a30]/[.03]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9f0ee] text-[#386959]">
                 <ShieldCheck className="h-4 w-4" />
               </span>
               <span>
-                <small className="text-[10px] text-zinc-400">Last edited</small>
-                <strong className="block text-xs text-zinc-800 dark:text-white">
-                  {new Date(resume.metadata.updatedAt).toLocaleString()}
+                <small className="text-[9px] font-semibold uppercase tracking-wider text-[#8c998b]">Last edited</small>
+                <strong className="block text-xs text-[#294b3a] dark:text-white">
+                  {new Date(resume.metadata.updatedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                 </strong>
               </span>
             </div>
           </div>
 
           {/* Document toolbar */}
-          <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e1e8de] bg-white/85 p-3 shadow-sm shadow-[#173a30]/[.03] sm:px-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-blue-50 text-blue-500 dark:border-zinc-700">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#183d31] text-[#d7ed77] shadow-md shadow-[#183d31]/15">
                 <FileText className="h-4 w-4" />
               </span>
               <div>
-                <h2 className="text-xs font-semibold text-zinc-800 dark:text-white">
+                <h2 className="text-xs font-semibold text-[#294b3a] dark:text-white">
                   {documentTitle}
                 </h2>
-                <span className="text-[10px] text-zinc-400">
+                <span className="flex items-center gap-1.5 text-[10px] text-[#839083]">
+                  <span className={`h-1.5 w-1.5 rounded-full ${isSaving ? "bg-amber-400" : "bg-[#79a579]"}`} />
                   {isSaving ? "Saving…" : "Autosaved in this browser"}
                 </span>
               </div>
@@ -302,7 +340,7 @@ function BuilderPage() {
           </div>
 
           {/* Two-column builder grid */}
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
+          <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.02fr)_minmax(380px,0.98fr)] 2xl:gap-7">
             <ResumeEditor key={resume.metadata.id} />
             <div>
               <LivePreview />
@@ -311,7 +349,7 @@ function BuilderPage() {
           </div>
 
           {/* Footer */}
-          <div className="mt-8 flex items-center justify-between border-t border-zinc-200 pt-4 text-[9px] text-zinc-400 dark:border-zinc-800">
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-[#dfe6dc] pt-5 text-[9px] text-[#8b978b] dark:border-zinc-800">
             <span>
               ResumeForge <span className="text-zinc-300">·</span> Local-first
               resume builder

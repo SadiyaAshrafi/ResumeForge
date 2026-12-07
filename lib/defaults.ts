@@ -120,7 +120,7 @@ export function createDefaultMetadata(): ResumeMetadata {
     updatedAt: now,
     cloudOwnerId: null,
     templateId: "standard-pro",
-    theme: { primaryColor: "#3B82F6", isDarkMode: false },
+    theme: { primaryColor: "#52794e", isDarkMode: false },
   };
 }
 

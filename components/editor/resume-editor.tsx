@@ -105,7 +105,7 @@ function RichTextField({
   }, [content, editor]);
 
   return (
-    <div className="rounded-md border border-zinc-200 transition focus-within:ring-2 focus-within:ring-blue-500 dark:border-zinc-700">
+    <div className="rounded-xl border border-[#dfe7dc] bg-[#fbfcf9] transition focus-within:border-[#94af8e] focus-within:ring-2 focus-within:ring-[#94af8e]/25 dark:border-zinc-700 dark:bg-zinc-900">
       {editor && (
         <BubbleMenu editor={editor} className="flex gap-1 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
           <button
@@ -184,18 +184,18 @@ function EditorSection({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div id={id} className="border-b border-zinc-100 dark:border-zinc-800">
+    <div id={id} className="border-b border-[#edf0e9] dark:border-zinc-800">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="flex w-full items-center gap-3 py-4 text-left"
+        className="group flex w-full items-center gap-3 py-4 text-left"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-100 text-[10px] font-bold text-zinc-500 dark:bg-zinc-800">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#edf3e6] text-[10px] font-bold text-[#557a53] transition group-hover:bg-[#dfead5] dark:bg-zinc-800">
           {step}
         </span>
         <span className="flex-1">
-          <strong className="block text-sm text-zinc-800 dark:text-zinc-100">
+          <strong className="block text-[13px] font-semibold text-[#294b3a] dark:text-zinc-100">
             {title}
           </strong>
           <small className="text-[10px] text-zinc-400">{subtitle}</small>
@@ -284,7 +284,7 @@ export function ResumeEditor() {
         subtitle="How employers can reach you"
       >
         <div className="grid gap-3">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="grid gap-1.5">
               <span className="text-[10px] font-semibold text-zinc-500">Full name</span>
               <Input
@@ -302,7 +302,7 @@ export function ResumeEditor() {
               />
             </label>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="grid gap-1.5">
               <span className="text-[10px] font-semibold text-zinc-500">Email</span>
               <Input
@@ -322,7 +322,7 @@ export function ResumeEditor() {
               />
             </label>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="grid gap-1.5">
               <span className="text-[10px] font-semibold text-zinc-500">Location</span>
               <Input
@@ -471,7 +471,7 @@ export function ResumeEditor() {
                 </div>
               </CardHeader>
               <CardContent className="grid gap-3">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Job title</span>
                     <Input
@@ -489,7 +489,7 @@ export function ResumeEditor() {
                     />
                   </label>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Start date</span>
                     <Input
@@ -668,7 +668,7 @@ export function ResumeEditor() {
                     placeholder="Award or measurable accomplishment"
                   />
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Organization</span>
                     <Input
@@ -735,7 +735,7 @@ export function ResumeEditor() {
                 </div>
               </CardHeader>
               <CardContent className="grid gap-3">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Credential</span>
                     <Input
@@ -753,7 +753,7 @@ export function ResumeEditor() {
                     />
                   </label>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Issued</span>
                     <Input
@@ -871,7 +871,7 @@ export function ResumeEditor() {
                 </div>
               </CardHeader>
               <CardContent className="grid gap-3">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Role</span>
                     <Input
@@ -889,7 +889,7 @@ export function ResumeEditor() {
                     />
                   </label>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5">
                     <span className="text-[10px] font-semibold text-zinc-500">Start date</span>
                     <Input
@@ -997,18 +997,18 @@ export function ResumeEditor() {
 
   return (
     <motion.section
-      className="rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
+      className="rounded-[22px] border border-[#e1e8de] bg-white shadow-[0_14px_45px_-30px_rgba(27,65,48,.24)] dark:border-zinc-800 dark:bg-zinc-950"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.08 }}
     >
       {/* Panel heading */}
-      <div className="flex items-center justify-between p-5">
+      <div className="flex items-center justify-between border-b border-[#eef1eb] px-5 py-5 dark:border-zinc-800">
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-zinc-400">
+          <span className="text-[9px] font-bold uppercase tracking-[.15em] text-[#839383]">
             Your Details
           </span>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
+          <h2 className="mt-0.5 text-base font-semibold text-[#294b3a] dark:text-white">
             Resume content
           </h2>
         </div>
@@ -1028,10 +1028,10 @@ export function ResumeEditor() {
         </Button>
       </div>
 
-      <div className="mx-5 mb-2 rounded-lg border border-blue-100 bg-blue-50/60 p-3 dark:border-blue-900/50 dark:bg-blue-950/30">
+      <div className="mx-5 mb-2 rounded-2xl border border-[#e0e9d8] bg-gradient-to-r from-[#f3f7ed] to-[#f8f8f2] p-3.5 dark:border-blue-900/50 dark:bg-blue-950/30">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold text-zinc-800 dark:text-zinc-100">
+            <p className="text-[11px] font-semibold text-[#294b3a] dark:text-zinc-100">
               Essential sections
             </p>
             <p className="text-[10px] text-zinc-500">
@@ -1041,7 +1041,7 @@ export function ResumeEditor() {
           {nextStep && (
             <button
               type="button"
-              className="text-right text-[10px] font-semibold text-blue-700 hover:underline dark:text-blue-300"
+              className="text-right text-[10px] font-semibold text-[#52794e] hover:underline dark:text-blue-300"
               onClick={() => {
                 const section = document.getElementById(nextStep.section);
                 const toggle = section?.querySelector("button");
@@ -1056,7 +1056,7 @@ export function ResumeEditor() {
           )}
         </div>
         <div
-          className="mt-2 h-1.5 overflow-hidden rounded-full bg-blue-100 dark:bg-blue-900/60"
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e1eadb] dark:bg-blue-900/60"
           role="progressbar"
           aria-label="Essential resume sections complete"
           aria-valuemin={0}
@@ -1064,7 +1064,7 @@ export function ResumeEditor() {
           aria-valuenow={completedSteps}
         >
           <div
-            className="h-full rounded-full bg-blue-600 transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-[#709b68] to-[#a5bd78] transition-all"
             style={{ width: `${(completedSteps / progressSteps.length) * 100}%` }}
           />
         </div>
@@ -1078,8 +1078,8 @@ export function ResumeEditor() {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center gap-2 border-t border-zinc-100 px-5 py-3 text-[10px] text-zinc-400 dark:border-zinc-800">
-        <span className="text-emerald-500">●</span>
+      <div className="flex items-center gap-2 border-t border-[#edf0e9] px-5 py-3 text-[10px] text-zinc-400 dark:border-zinc-800">
+        <span className="text-[#82a979]">●</span>
         Your resume stays in this browser. You control what you share.
       </div>
     </motion.section>

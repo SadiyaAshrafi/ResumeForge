@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useResumeStore } from "@/lib/store";
-import { AlertCircle, Check, CircleHelp } from "lucide-react";
+import { AlertCircle, Check, CircleHelp, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { CloudAccountControls } from "@/components/account/cloud-account-controls";
 
@@ -23,23 +23,26 @@ export function Topbar() {
     .join("") || "RF";
 
   return (
-    <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-zinc-200 bg-white/80 px-4 py-2 backdrop-blur sm:px-6 dark:border-zinc-800 dark:bg-zinc-950/80">
+    <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#e4e9e1] bg-[#f7f8f2]/85 px-4 py-2.5 backdrop-blur-xl sm:px-6 dark:border-zinc-800 dark:bg-zinc-950/85">
       <div className="hidden items-center gap-2 text-xs text-zinc-400 sm:flex">
-        <span>Workspace</span>
-        <span className="text-zinc-300">/</span>
-        <strong className="text-zinc-700 dark:text-zinc-200">
-          Resume builder
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#e7efe4] text-[#42684b]">
+          <FileText className="h-4 w-4" />
+        </span>
+        <span className="ml-1">Workspace</span>
+        <span className="text-[#b8c2b5]">/</span>
+        <strong className="text-[#345543] dark:text-zinc-200">
+          Resume studio
         </strong>
       </div>
-      <div className="flex items-center gap-4">
-        <nav className="flex items-center gap-3 text-[10px] font-medium text-zinc-500 lg:hidden">
-          <a href="#editor" className="transition hover:text-blue-600">Edit</a>
-          <a href="#templates" className="transition hover:text-blue-600">Styles</a>
-          <a href="#ats" className="transition hover:text-blue-600">ATS</a>
+      <div className="flex max-w-full flex-wrap items-center justify-end gap-2 sm:gap-4">
+        <nav className="order-first flex w-full items-center justify-between gap-3 text-[10px] font-semibold text-[#738174] sm:order-none sm:w-auto sm:justify-start lg:hidden">
+          <a href="#editor" className="transition hover:text-[#315b43]">Edit</a>
+          <a href="#templates" className="transition hover:text-[#315b43]">Styles</a>
+          <a href="#ats" className="transition hover:text-[#315b43]">ATS</a>
         </nav>
         <select
           aria-label="Switch resume"
-          className="max-w-28 rounded border border-zinc-200 bg-white px-2 py-1 text-[10px] text-zinc-600 lg:hidden dark:border-zinc-700 dark:bg-zinc-900"
+          className="max-w-24 rounded-xl border border-[#dfe7dc] bg-white px-2 py-2 text-[10px] text-[#4c6553] shadow-sm sm:max-w-32 lg:hidden dark:border-zinc-700 dark:bg-zinc-900"
           value={resume.metadata.id}
           onChange={async (event) => {
             const nextResumeId = event.currentTarget.value;
@@ -57,26 +60,28 @@ export function Topbar() {
             </option>
           ))}
         </select>
-        <span className="inline-flex items-center gap-2 text-[10px] text-zinc-400">
-          <span className={`flex h-4 w-4 items-center justify-center rounded-full ${saveError ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-600"}`}>
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#e3e9df] bg-white/80 px-3 py-1.5 text-[10px] text-[#778679] max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:p-0">
+          <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${saveError ? "bg-red-50 text-red-600" : "bg-[#edf3e6] text-[#567c55]"}`}>
             {saveError ? (
               <AlertCircle className="h-3 w-3" />
             ) : (
               !isSaving && <Check className="h-2.5 w-2.5" />
             )}
           </span>
-          {isSaving ? "Saving…" : saveError ? "Save failed" : "Saved on this device"}
+          <span className="max-sm:hidden">
+            {isSaving ? "Saving…" : saveError ? "Save failed" : "Saved on this device"}
+          </span>
         </span>
         <CloudAccountControls />
         <a
           href="#ats"
-          className="flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e3e9df] bg-white/70 text-[#7b8b7b] transition hover:bg-[#eaf0e7] hover:text-[#315b43]"
           aria-label="ATS guidance"
           title="ATS guidance"
         >
           <CircleHelp className="h-4 w-4" />
         </a>
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-50 text-[10px] font-bold text-blue-700">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#183d31] text-[10px] font-bold text-[#d7ed77] shadow-sm">
           {initials}
         </span>
       </div>

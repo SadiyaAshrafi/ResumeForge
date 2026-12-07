@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7fa27a] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-blue-500 text-white shadow hover:bg-blue-600",
+        default: "bg-[#214b3a] text-white shadow-md shadow-[#214b3a]/15 hover:-translate-y-0.5 hover:bg-[#2d6349]",
         destructive: "bg-red-500 text-white shadow-sm hover:bg-red-600",
-        outline: "border border-zinc-200 bg-white shadow-sm hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800",
+        outline: "border border-[#dfe7dc] bg-white shadow-sm hover:border-[#cbd9c7] hover:bg-[#f7f9f5] hover:text-[#254b3b] dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800",
         secondary: "bg-zinc-100 text-zinc-900 shadow-sm hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100",
         ghost: "hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800",
-        link: "text-blue-500 underline-offset-4 hover:underline",
+        link: "text-[#52794e] underline-offset-4 hover:text-[#315b43] hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -35,67 +35,68 @@ export function Sidebar() {
   const displayName = resume.personalInfo.fullName.trim() || "Personal";
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-[260px] flex-col bg-slate-900 text-slate-200 max-lg:hidden">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-[260px] flex-col overflow-hidden bg-[#153c32] text-[#e2ece2] shadow-[12px_0_40px_-24px_rgba(16,54,43,.5)] max-lg:hidden">
+      <div className="pointer-events-none absolute -right-20 top-28 h-56 w-56 rounded-full bg-[#a7c77b]/10 blur-3xl" />
       {/* Brand */}
-      <div className="flex items-center gap-3 px-5 py-6">
-        <div className="flex h-8 w-8 -rotate-6 items-center justify-center rounded-lg bg-blue-500">
-          <FileText className="h-4 w-4 text-white" />
+      <div className="relative flex items-center gap-3 px-5 py-6">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d7ed77] text-[#183d31] shadow-lg shadow-black/10">
+          <FileText className="h-[18px] w-[18px]" />
         </div>
-        <span className="text-lg font-bold tracking-tight">
-          resume<span className="font-normal text-slate-400">forge</span>
+        <span className="text-lg font-bold tracking-tight text-white">
+          resume<span className="font-normal text-[#a6bbab]">forge</span>
         </span>
       </div>
 
       {/* Workspace Switcher */}
       <button
-        className="mx-3 mb-6 flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-800/50 p-3 text-left transition hover:bg-slate-800"
+        className="relative mx-3 mb-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.06] p-3 text-left transition hover:border-white/20 hover:bg-white/[.09]"
         onClick={() => setResumesOpen(!resumesOpen)}
         aria-expanded={resumesOpen}
         aria-label="Open resume drafts"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-100 text-xs font-bold text-blue-800">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d7ed77] text-xs font-bold text-[#183d31]">
           {initials}
         </span>
         <span className="min-w-0 flex-1">
           <strong className="block truncate text-xs text-white">
             {displayName === "Personal" ? "Personal workspace" : `${displayName}'s workspace`}
           </strong>
-          <small className="text-[10px] text-slate-400">
-            Local-first · This browser
+          <small className="text-[10px] text-[#a6bbab]">
+          Local-first · This browser
           </small>
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-500" />
+        <ChevronDown className="h-4 w-4 text-[#9bb29e]" />
       </button>
 
       {/* Nav */}
-      <span className="mb-2 px-5 text-[9px] font-bold uppercase tracking-wider text-slate-500">
+      <span className="mb-2 px-5 text-[9px] font-bold uppercase tracking-[.15em] text-[#82998a]">
         Workspace
       </span>
       <nav className="flex flex-col gap-1 px-3">
         <a
           href="#editor"
-          className="flex items-center gap-3 rounded-md bg-slate-800 px-3 py-2.5 text-xs font-semibold text-white"
+          className="flex items-center gap-3 rounded-xl border border-white/[.06] bg-white/[.1] px-3 py-2.5 text-xs font-semibold text-white shadow-sm"
         >
-          <LayoutDashboard className="h-4 w-4 text-blue-400" />
+          <LayoutDashboard className="h-4 w-4 text-[#d7ed77]" />
           Dashboard
         </a>
         <button
           type="button"
           className={cn(
-            "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-xs transition hover:bg-slate-800 hover:text-white",
-            resumesOpen ? "bg-slate-800 text-white" : "text-slate-400"
+            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition hover:bg-white/[.08] hover:text-white",
+            resumesOpen ? "bg-white/[.08] text-white" : "text-[#b2c2b5]"
           )}
           onClick={() => setResumesOpen(!resumesOpen)}
           aria-expanded={resumesOpen}
         >
           <FileText className="h-4 w-4" />
           My resumes
-          <span className="ml-auto flex h-5 w-5 items-center justify-center rounded bg-slate-700 text-[10px]">
+          <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-md bg-white/10 text-[10px] text-[#d7ed77]">
             {allResumes.length}
           </span>
         </button>
         {resumesOpen && (
-          <div className="ml-3 grid gap-1 border-l border-slate-700 py-1 pl-3">
+          <div className="ml-3 grid gap-1 border-l border-white/10 py-1 pl-3">
             {allResumes.map((draft) => {
               const isActive = draft.metadata.id === resume.metadata.id;
               const title =
@@ -108,10 +109,10 @@ export function Sidebar() {
                   <button
                     type="button"
                     className={cn(
-                      "min-w-0 flex-1 truncate rounded px-2 py-2 text-left text-[11px] transition",
+                      "min-w-0 flex-1 truncate rounded-lg px-2 py-2 text-left text-[11px] transition",
                       isActive
-                        ? "bg-slate-800 font-semibold text-white"
-                        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                        ? "bg-white/[.1] font-semibold text-white"
+                        : "text-[#b2c2b5] hover:bg-white/[.06] hover:text-white"
                     )}
                     aria-current={isActive ? "page" : undefined}
                     onClick={async () => {
@@ -130,7 +131,7 @@ export function Sidebar() {
                   </button>
                   <button
                     type="button"
-                    className="rounded p-1.5 text-slate-500 transition hover:bg-red-950 hover:text-red-300"
+                    className="rounded-lg p-1.5 text-[#8fa496] transition hover:bg-red-950/60 hover:text-red-200"
                     aria-label={`Delete ${title}`}
                     title={`Delete ${title}`}
                     onClick={async () => {
@@ -151,7 +152,7 @@ export function Sidebar() {
             })}
             <button
               type="button"
-              className="flex items-center gap-2 rounded px-2 py-2 text-left text-[11px] font-semibold text-emerald-400 transition hover:bg-slate-800"
+              className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-[11px] font-semibold text-[#d7ed77] transition hover:bg-white/[.06]"
               onClick={async () => {
                 try {
                   await createResume();
@@ -166,7 +167,7 @@ export function Sidebar() {
         )}
         <a
           href="#templates"
-          className="flex items-center gap-3 rounded-md px-3 py-2.5 text-xs text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs text-[#b2c2b5] transition hover:bg-white/[.08] hover:text-white"
         >
           <Settings2 className="h-4 w-4" />
           Templates
@@ -177,17 +178,17 @@ export function Sidebar() {
       <div className="flex-1" />
 
       {/* Tip Card */}
-      <div className="mx-3 mb-4 rounded-lg border border-slate-700 bg-slate-800/60 p-4">
-        <Sparkles className="mb-2 h-4 w-4 text-emerald-400" />
+      <div className="relative mx-3 mb-4 rounded-2xl border border-white/10 bg-gradient-to-br from-white/[.09] to-white/[.03] p-4">
+        <Sparkles className="mb-2 h-4 w-4 text-[#d7ed77]" />
         <strong className="block text-xs text-white">
           Make every word count.
         </strong>
-        <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+        <p className="mt-1 text-[10px] leading-relaxed text-[#b2c2b5]">
           Clear, specific details help your experience stand out.
         </p>
         <a
           href="#ats"
-          className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400"
+          className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-[#d7ed77]"
         >
           View writing tips <ArrowUpRight className="h-3 w-3" />
         </a>
@@ -198,7 +199,7 @@ export function Sidebar() {
         <Button
           variant="ghost"
           size="sm"
-          className="w-full justify-start gap-2 text-xs text-slate-400 hover:text-white"
+          className="w-full justify-start gap-2 text-xs text-[#b2c2b5] hover:bg-white/[.08] hover:text-white"
           onClick={toggleDarkMode}
         >
           {isDarkMode ? (
@@ -210,20 +211,20 @@ export function Sidebar() {
         </Button>
       </div>
 
-      <Separator className="bg-slate-700" />
+      <Separator className="bg-white/10" />
 
       {/* Profile */}
       <div className="flex items-center gap-3 px-5 py-4">
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-200 text-[10px] font-bold text-slate-800">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#d7ed77] to-[#a9c77a] text-[10px] font-bold text-[#183d31]">
           {initials}
         </span>
         <span className="min-w-0 flex-1">
           <strong className="block truncate text-xs text-white">
             {resume.personalInfo.fullName || "Name not set"}
           </strong>
-          <small className="text-[10px] text-slate-500">Local workspace</small>
+          <small className="text-[10px] text-[#91a697]">Local workspace</small>
         </span>
-        <Settings2 className="h-4 w-4 text-slate-500" />
+        <Settings2 className="h-4 w-4 text-[#91a697]" />
       </div>
     </aside>
   );

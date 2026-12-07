@@ -30,12 +30,12 @@ export function LivePreview() {
       transition={{ duration: 0.4, delay: 0.16 }}
     >
       {/* Template picker header */}
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between rounded-t-2xl border border-b-0 border-[#e2e9df] bg-white/90 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-zinc-400">
+          <span className="text-[9px] font-bold uppercase tracking-[.15em] text-[#849184]">
             Live Preview
           </span>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
+          <h2 className="text-base font-semibold text-[#294b3a] dark:text-white">
             Your resume
           </h2>
         </div>
@@ -45,7 +45,7 @@ export function LivePreview() {
       <TemplateSelector />
 
       {/* Paper stage */}
-      <div className="rounded-xl border border-zinc-200 bg-zinc-100 p-5 dark:border-zinc-800 dark:bg-zinc-900" id="paper-stage">
+      <div className="rounded-2xl border border-[#dfe7dc] bg-[#e9eee7] p-3 shadow-inner sm:p-5 dark:border-zinc-800 dark:bg-zinc-900" id="paper-stage">
         <AnimatePresence mode="wait">
           <motion.div
             key={templateId}
@@ -68,17 +68,17 @@ function TemplateSelector() {
   const persist = useResumeStore((s) => s.persist);
 
   const templates: { id: TemplateId; label: string; accent: string }[] = [
-    { id: "standard-pro", label: "Professional", accent: "bg-blue-500" },
-    { id: "tech-modern", label: "Modern", accent: "bg-emerald-500" },
-    { id: "creative", label: "Creative", accent: "bg-orange-500" },
+    { id: "standard-pro", label: "Professional", accent: "bg-[#70946d]" },
+    { id: "tech-modern", label: "Modern", accent: "bg-emerald-600" },
+    { id: "creative", label: "Creative", accent: "bg-[#c96e45]" },
     { id: "minimal", label: "Minimal", accent: "bg-zinc-500" },
-    { id: "executive", label: "Executive", accent: "bg-indigo-700" },
-    { id: "photo-forward", label: "Photo", accent: "bg-teal-500" },
+    { id: "executive", label: "Executive", accent: "bg-[#315b43]" },
+    { id: "photo-forward", label: "Photo", accent: "bg-teal-600" },
   ];
 
   return (
-    <div id="templates" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800">
-      <span className="text-[10px] font-semibold text-zinc-500">Choose style</span>
+    <div id="templates" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-b-2xl border border-[#e2e9df] bg-white/90 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
+      <span className="text-[10px] font-semibold text-[#718074]">Choose a style</span>
       <div className="flex flex-wrap justify-end gap-1.5">
         {templates.map((t) => (
           <button
@@ -93,8 +93,8 @@ function TemplateSelector() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[10px] transition",
               templateId === t.id
-                ? "bg-white font-semibold text-zinc-800 shadow-sm dark:bg-zinc-700 dark:text-white"
-                : "text-zinc-500 hover:text-zinc-700"
+                ? "bg-[#edf3e6] font-semibold text-[#315b43] shadow-sm dark:bg-zinc-700 dark:text-white"
+                : "text-[#7e8d7f] hover:bg-[#f6f8f3] hover:text-[#315b43]"
             )}
           >
             <span className={cn("h-2 w-2 rounded-full", t.accent)} />
@@ -126,8 +126,8 @@ function ResumePreviewPaper() {
 
   const templateStyles = {
     "standard-pro": {
-      headerBorder: "border-blue-500",
-      headingColor: "text-blue-500",
+      headerBorder: "border-[#70946d]",
+      headingColor: "text-[#52794e]",
       h1Size: "text-2xl",
       paperClass: "",
       headerClass: "",

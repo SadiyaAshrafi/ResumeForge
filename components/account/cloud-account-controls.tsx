@@ -116,9 +116,9 @@ export function CloudAccountControls() {
 
   return (
     <details className="relative">
-      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-zinc-200 bg-white px-3 py-2 text-[10px] font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
-        <Cloud className="h-3.5 w-3.5 text-blue-500" />
-        <span className="max-w-32 truncate">{user?.email ?? "Account"}</span>
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl border border-[#e3e9df] bg-white px-3 py-2 text-[10px] font-medium text-[#526957] hover:bg-[#f7f9f5] max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:px-0 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
+        <Cloud className="h-3.5 w-3.5 shrink-0 text-[#70946d]" />
+        <span className="max-w-32 truncate max-sm:hidden">{user?.email ?? "Account"}</span>
       </summary>
       <div className="absolute right-0 top-full z-50 mt-2 w-[min(90vw,360px)] rounded-xl border border-zinc-200 bg-white p-4 text-left shadow-xl dark:border-zinc-700 dark:bg-zinc-950">
         <div className="flex items-start gap-2">
