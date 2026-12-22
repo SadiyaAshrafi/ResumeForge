@@ -89,7 +89,11 @@ export async function POST(request: Request) {
       });
     }
 
-    const parsedJson = JSON.parse(raw) as Record<string, unknown>;
+    const cleanedJson = raw
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+    const parsedJson = JSON.parse(cleanedJson) as Record<string, unknown>;
     const normalized = enhanceResponseSchema.safeParse({
       variations: parsedJson.variations ?? parsedJson,
       engine: "gemini",

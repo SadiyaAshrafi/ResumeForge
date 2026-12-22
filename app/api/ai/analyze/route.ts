@@ -143,7 +143,30 @@ export async function POST(request: Request) {
       });
     }
 
-    const parsedResponse = aiReviewResponseSchema.safeParse(JSON.parse(responseText));
+    const cleanedJson = responseText
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+    const rawObj = JSON.parse(cleanedJson) as Record<string, unknown>;
+    const toList = (val: unknown, maxItems: number, maxLen: number) =>
+      Array.isArray(val)
+        ? val
+            .map((v) => String(v ?? "").trim().slice(0, maxLen))
+            .filter(Boolean)
+            .slice(0, maxItems)
+        : [];
+    const normalizedObj = {
+      compatibilityScore: Math.max(
+        0,
+        Math.min(100, Math.round(Number(rawObj.compatibilityScore ?? 65)))
+      ),
+      summary: String(rawObj.summary ?? "").trim().slice(0, 600),
+      strengths: toList(rawObj.strengths, 4, 240),
+      improvements: toList(rawObj.improvements, 6, 300),
+      formattingWarnings: toList(rawObj.formattingWarnings, 5, 240),
+    };
+
+    const parsedResponse = aiReviewResponseSchema.safeParse(normalizedObj);
     if (!parsedResponse.success) {
       return NextResponse.json(runLocalSmartReview(resumeText, jobDescription), {
         headers: { "Cache-Control": "no-store" },
