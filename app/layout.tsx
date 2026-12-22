@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "ResumeForge | Free ATS-friendly resume builder",
+  title: "ResumeForge 2.0 | Intelligent Resume Builder",
   description:
-    "Create a polished resume for free with live ATS-friendly feedback and a print-ready PDF export.",
+    "Build a polished resume with guided writing, AI review & impact amplifier, transparent ATS compatibility estimate, and live web sharing.",
+  keywords: [
+    "resume builder",
+    "ATS",
+    "career",
+    "job application",
+    "resume maker",
+  ],
 };
 
 export default function RootLayout({
@@ -24,10 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased">
         {children}
       </body>
     </html>
