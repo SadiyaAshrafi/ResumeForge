@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   const prompt = [
     "You are an expert resume writer and career coach. Rewrite the provided resume bullet or summary to be impactful, action-oriented, and quantified.",
     "Rules:",

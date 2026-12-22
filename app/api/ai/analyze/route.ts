@@ -80,7 +80,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) {
     return jsonError("GEMINI_MODEL contains unsupported characters.", 500);
   }
